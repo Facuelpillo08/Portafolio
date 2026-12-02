@@ -73,9 +73,20 @@ export default function FeaturedProjects({ containerRef }) {
         );
       }
 
+      // En teléfonos se evitan los repintados de sección completa y el retraso del scrub
+      const isPhone = window.matchMedia('(max-width: 767.98px)').matches;
+
       // 3. Suavizar esquinas superiores a 0px al clavarse (pin) en el tope de pantalla
       // scrub: true elimina cualquier retraso de inercia y start: 'top 20%' ofrece una transición progresiva y limpia
-      gsap.to(sectionRef.current, {
+      // En mobile: un solo cambio al anclarse (animar el radio repinta toda la sección en cada frame)
+      if (isPhone) {
+        ScrollTrigger.create({
+          trigger: sectionRef.current,
+          start: 'top top',
+          onEnter: () => gsap.set(sectionRef.current, { borderTopLeftRadius: 0, borderTopRightRadius: 0 }),
+          onLeaveBack: () => gsap.set(sectionRef.current, { clearProps: 'borderTopLeftRadius,borderTopRightRadius' }),
+        });
+      } else gsap.to(sectionRef.current, {
         borderTopLeftRadius: 0,
         borderTopRightRadius: 0,
         ease: 'none',
@@ -98,7 +109,7 @@ export default function FeaturedProjects({ containerRef }) {
           end: () => `+=${window.innerHeight * 4.3}`,
           pin: true,
           pinSpacing: true,
-          scrub: 0.2,
+          scrub: isPhone ? true : 0.2,
           invalidateOnRefresh: true,
         }
       });
@@ -207,7 +218,7 @@ export default function FeaturedProjects({ containerRef }) {
           aria-hidden="true"
           loading="lazy"
           decoding="async"
-          className="w-full h-full object-cover object-center opacity-30 blur-[1px]"
+          className="w-full h-full object-cover object-center opacity-30 blur-[1px] max-md:blur-none"
         />
 
         {/* Capa difusora de estudio blanca sólida y pura */}
@@ -215,7 +226,7 @@ export default function FeaturedProjects({ containerRef }) {
 
         {/* Reflejos cáusticos y luz ambiental */}
         <div
-          className="absolute inset-0 opacity-40 mix-blend-soft-light"
+          className="absolute inset-0 opacity-40 mix-blend-soft-light max-md:hidden"
           style={{
             backgroundImage: `radial-gradient(ellipse 80% 50% at 50% -20%, rgba(255, 255, 255, 0.9), transparent),
                               radial-gradient(ellipse 60% 40% at 85% 60%, rgba(239, 68, 68, 0.08), transparent)`

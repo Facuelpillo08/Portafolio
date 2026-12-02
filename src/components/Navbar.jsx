@@ -64,8 +64,10 @@ export default function Navbar() {
     if (unlockTimer.current) clearTimeout(unlockTimer.current);
 
     const targetScroll = getSectionTargetScroll(id);
+    // En teléfonos el recorrido es más corto: la página no se siente "lenta" al usar un link
+    const isPhone = window.matchMedia('(max-width: 767.98px)').matches;
     scrollTo(targetScroll, {
-      duration: 1.15,
+      duration: isPhone ? 0.75 : 1.15,
     });
 
     // Activar destello focal visual al aterrizar en la sección de destino
@@ -282,7 +284,7 @@ export default function Navbar() {
         }`}
       >
         <nav
-          className="relative p-1.5 sm:p-2 rounded-full bg-stone-900/85 backdrop-blur-2xl border border-white/20 shadow-[inset_0_1px_1px_rgba(255,255,255,0.25),0_15px_35px_rgba(0,0,0,0.65)]"
+          className="relative p-1.5 sm:p-2 rounded-full bg-stone-900/85 backdrop-blur-2xl max-md:backdrop-blur-none max-md:bg-stone-900/95 border border-white/20 shadow-[inset_0_1px_1px_rgba(255,255,255,0.25),0_15px_35px_rgba(0,0,0,0.65)]"
         >
           <ul className="flex items-center gap-1.5 sm:gap-2">
             {navLinks.map((link) => {

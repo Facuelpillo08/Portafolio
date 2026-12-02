@@ -6,9 +6,9 @@ const PHONE_QUERY = '(max-width: 767.98px)';
 const NATIVE_SCROLL_SELECTOR = 'input, textarea, select, [contenteditable="true"], [data-native-scroll]';
 const DRAG_START = 6; // px antes de considerar que el dedo está arrastrando (no un tap)
 const VELOCITY_WINDOW = 100; // ms de historial para medir la velocidad del flick
-const INERTIA_TIME = 420; // ms: cuánto "vuela" el scroll tras soltar (distancia = velocidad · tiempo)
+const INERTIA_TIME = 340; // ms: cuánto "vuela" el scroll tras soltar (distancia = velocidad · tiempo)
 const MAGNET = 0.14; // fracción del alto: si la inercia termina cerca de un límite, se acomoda en él
-const MAX_TRAVEL = 1.0; // un gesto recorre como mucho ~1 pantalla: las secciones largas tampoco se saltean
+const MAX_TRAVEL = 1.5; // un gesto recorre como mucho ~1,5 pantallas: las secciones largas tampoco se saltean
 
 const isTouchDevice = () =>
   typeof window !== 'undefined' && ('ontouchstart' in window || navigator.maxTouchPoints > 0);
@@ -193,7 +193,12 @@ export function useMobileTouchScroll(refs, getLenis) {
 
         const distance = Math.abs(target - current);
         if (distance < 1) return;
-        const duration = Math.min(1.1, Math.max(0.35, 0.3 + distance / H * 0.45));
+        // La inercia arranca a la misma velocidad que traía el dedo (easeOutCubic: v0 = 3·d/t),
+        // así no se siente un "freno" al soltar. Sin velocidad (solo imán) usa una duración corta.
+        const speed = Math.abs(velocity) * 1000; // px/s
+        const duration = speed > 50
+          ? Math.min(1.0, Math.max(0.3, (3 * distance) / speed))
+          : Math.min(0.45, Math.max(0.25, distance / H));
         animateScroll(target, duration);
       };
 

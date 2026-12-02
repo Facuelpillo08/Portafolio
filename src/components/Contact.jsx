@@ -206,7 +206,7 @@ export default function Contact() {
         {/* GRID DE DOS COLUMNAS: EMAIL DIRECTO + FORMULARIO INTERACTIVO */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 md:gap-8 my-5 md:my-7 items-start">
           {/* Tarjeta de Contacto Directo (5 cols) */}
-          <div className="contact-main-card lg:col-span-5 p-8 sm:p-10 rounded-3xl bg-white/85 border border-stone-200/90 hover:border-red-500/40 backdrop-blur-xl shadow-xl shadow-stone-200/50 overflow-hidden transition-all duration-300 flex flex-col justify-between h-full space-y-8">
+          <div className="contact-main-card lg:col-span-5 p-8 sm:p-10 rounded-3xl bg-white/85 border border-stone-200/90 hover:border-red-500/40 backdrop-blur-xl max-md:backdrop-blur-none max-md:bg-white/95 shadow-xl shadow-stone-200/50 overflow-hidden transition-all duration-300 flex flex-col justify-between h-full space-y-8">
             <div>
               <span className="text-[11px] font-mono uppercase tracking-widest text-stone-500 block mb-3 font-semibold">
                 Canal de Contacto Directo
@@ -252,7 +252,7 @@ export default function Contact() {
           </div>
 
           {/* Formulario de Mensaje Rápido (7 cols) */}
-          <div className="contact-form-card lg:col-span-7 p-8 sm:p-10 rounded-3xl bg-white/85 border border-stone-200/90 hover:border-red-500/40 backdrop-blur-xl shadow-xl shadow-stone-200/50 overflow-hidden transition-all duration-300">
+          <div className="contact-form-card lg:col-span-7 p-8 sm:p-10 rounded-3xl bg-white/85 border border-stone-200/90 hover:border-red-500/40 backdrop-blur-xl max-md:backdrop-blur-none max-md:bg-white/95 shadow-xl shadow-stone-200/50 overflow-hidden transition-all duration-300">
             <div className="flex items-center justify-between pb-4 border-b border-stone-200 mb-6">
               <div className="flex items-center gap-2 font-mono text-xs text-stone-800 uppercase tracking-wider font-semibold">
                 <Sparkles className="w-3.5 h-3.5 text-red-600" />

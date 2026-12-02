@@ -69,6 +69,13 @@ html.lenis, html.lenis body {
   animation: sectionFocalPulse 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
+/* En teléfonos, un drop-shadow animado sobre una sección entera traba el scroll del link */
+@media (max-width: 767.98px) {
+  .section-focal-flash {
+    animation: none;
+  }
+}
+
 /* Tipografía Normal: Rojo Escultórico Original (Estado de Reposo) */
 .text-metallic-red-back {
   font-family: var(--font-display);

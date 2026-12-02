@@ -142,7 +142,7 @@ export default function About() {
             <aside
               ref={cardRef}
               aria-label="Perfil profesional y enfoque de trabajo"
-              className="about-card rounded-3xl bg-stone-900/80 border border-white/10 p-6 sm:p-8 backdrop-blur-md shadow-2xl relative overflow-hidden group hover:border-red-500/40 transition-colors duration-300"
+              className="about-card rounded-3xl bg-stone-900/80 border border-white/10 p-6 sm:p-8 backdrop-blur-md max-md:backdrop-blur-none max-md:bg-stone-900 shadow-2xl relative overflow-hidden group hover:border-red-500/40 transition-colors duration-300"
             >
               <div className="absolute top-0 right-0 w-32 h-32 bg-red-600/10 rounded-full blur-2xl pointer-events-none" />
 
