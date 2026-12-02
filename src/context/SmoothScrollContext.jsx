@@ -6,6 +6,8 @@ import { SmoothScrollContext } from './scrollContext';
 
 if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger);
+  // En mobile, mostrar/ocultar la barra del navegador no debe recalcular los pins (evita saltos)
+  ScrollTrigger.config({ ignoreMobileResize: true });
 }
 
 export function SmoothScrollProvider({ children }) {

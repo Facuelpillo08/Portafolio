@@ -90,7 +90,7 @@ export default function About() {
       id="sobre-mi"
       ref={sectionRef}
       aria-labelledby="about-title"
-      className="relative bg-[#0c0c10] text-stone-100 py-20 md:py-32 overflow-hidden"
+      className="relative bg-[#0c0c10] text-stone-100 pt-20 pb-[calc(9rem+env(safe-area-inset-bottom))] md:py-32 overflow-hidden"
     >
       {/* Luz ambiental sutil y envolvente */}
       <div
@@ -207,7 +207,7 @@ export default function About() {
                   download="CV_Facundo_Acosta.pdf"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-between p-3.5 rounded-xl bg-red-600/15 hover:bg-red-600 text-stone-200 hover:text-white border border-red-500/30 hover:border-red-500 transition-all duration-300 group/cv"
+                  className="scroll-mb-32 md:scroll-mb-0 flex items-center justify-between p-3.5 rounded-xl bg-red-600/15 hover:bg-red-600 text-stone-200 hover:text-white border border-red-500/30 hover:border-red-500 transition-all duration-300 group/cv"
                 >
                   <span className="font-mono text-xs tracking-wider uppercase flex items-center gap-2">
                     <FileText className="w-3.5 h-3.5 text-red-400 group-hover/cv:text-white" />

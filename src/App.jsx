@@ -11,9 +11,10 @@ import { ChevronUp } from 'lucide-react';
 import { SmoothScrollProvider } from './context/SmoothScrollContext';
 import { useLenis } from './hooks/useLenis';
 import { useSectionTransitions } from './hooks/useSectionTransitions';
+import { useMobileSectionSnap } from './hooks/useMobileSectionSnap';
 
 function PortfolioPage() {
-  const { onScroll, scrollTo } = useLenis();
+  const { onScroll, scrollTo, getLenis } = useLenis();
   const [showScrollTop, setShowScrollTop] = useState(false);
   const mainRef = useRef(null);
 
@@ -37,6 +38,13 @@ function PortfolioPage() {
 
   // Hook que orquesta la transición Awwwards Curtain Reveal 3D entre secciones
   useSectionTransitions(transitionPairs, mainRef);
+
+  // Scroll guiado en teléfonos táctiles: una parada por gesto (secciones y tarjetas de Proyectos)
+  const snapPanels = useMemo(
+    () => ({ hero: heroPanelRef, about: aboutPanelRef, projects: projectsPanelRef, skills: skillsPanelRef }),
+    []
+  );
+  useMobileSectionSnap(snapPanels, getLenis);
 
   // Escuchar scroll a través de Lenis para el botón flotante
   useEffect(() => {

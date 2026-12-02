@@ -204,6 +204,8 @@ export default function Hero() {
     // Cache DOM queries fuera del loop
     const corners = containerRef.current?.querySelectorAll('.hero-corner');
     const isMobile = window.innerWidth < 768 || window.matchMedia('(pointer: coarse)').matches;
+    // Layout de teléfono (mismo corte que Tailwind md): solo aquí cambia el fundido de las esquinas
+    const isPhoneLayout = window.innerWidth < 768;
 
     const updatePhysics = () => {
       const scrollY = scrollYRef.current;
@@ -256,8 +258,13 @@ export default function Hero() {
         const frontOpacity = Math.max(0, 1 - heroProgress * 2.8).toFixed(3);
         const frontShiftY = heroProgress * 60;
 
-        // Esquinas
-        const cornerOpacity = Math.max(0, 1 - heroProgress * 3.8).toFixed(3);
+        // Esquinas: en mobile permanecen nítidas hasta el 35% del recorrido y se apagan recién al 75%
+        // (el oscurecimiento del set no debe tapar los accesos a Proyectos / Contacto)
+        const cornerOpacity = (isPhoneLayout
+          ? Math.min(1, Math.max(0, 1 - (heroProgress - 0.35) / 0.4))
+          : Math.max(0, 1 - heroProgress * 3.8)
+        ).toFixed(3);
+        const cornerInteractive = isPhoneLayout ? heroProgress < 0.6 : heroProgress <= 0.1;
 
         // Fondo
         const bgOpacity = Math.max(0, 1 - heroProgress * 1.35).toFixed(3);
@@ -293,7 +300,7 @@ export default function Hero() {
         if (corners) {
           corners.forEach((corner) => {
             corner.style.opacity = cornerOpacity;
-            corner.style.pointerEvents = heroProgress > 0.1 ? 'none' : 'auto';
+            corner.style.pointerEvents = cornerInteractive ? 'auto' : 'none';
           });
         }
       }
@@ -338,7 +345,7 @@ export default function Hero() {
       onTouchMove={handleTouchMove}
       onTouchEnd={handleTouchEnd}
       onTouchCancel={handleTouchEnd}
-      className="relative w-full h-screen min-h-screen flex items-center justify-center overflow-hidden bg-[#0c0c10] select-none"
+      className="relative w-full h-svh min-h-svh md:h-screen md:min-h-screen flex items-center justify-center overflow-hidden bg-[#0c0c10] select-none"
       aria-label="Portada del portafolio de Facundo Acosta"
     >
       {/* WRAPPER GENERAL DEL SET CINEMATOGRÁFICO */}
@@ -482,7 +489,7 @@ export default function Hero() {
             decoding="async"
             width="720"
             height="960"
-            className="hero-silhouette h-[88vh] sm:h-[82vh] md:h-[88vh] lg:h-[92vh] max-h-[960px] w-auto object-contain object-bottom drop-shadow-[0_16px_30px_rgba(0,0,0,0.45)] select-none opacity-100 will-change-[transform,opacity]"
+            className="hero-silhouette h-[82svh] sm:h-[82vh] md:h-[88vh] lg:h-[92vh] max-h-[960px] w-auto object-contain object-bottom drop-shadow-[0_16px_30px_rgba(0,0,0,0.45)] select-none opacity-100 will-change-[transform,opacity]"
             style={{
               transform: 'translateZ(0)',
               backfaceVisibility: 'hidden',
@@ -573,7 +580,7 @@ export default function Hero() {
 
       {/* 7. ENLACES EDITORIALES EN LAS 4 ESQUINAS (z-40) */}
       {/* Esquina Superior Izquierda: Identidad */}
-      <div className="hero-corner absolute top-8 left-8 md:top-10 md:left-12 z-40">
+      <div className="hero-corner absolute top-[max(1.5rem,env(safe-area-inset-top))] left-5 sm:top-8 sm:left-8 md:top-10 md:left-12 z-40">
         <a
           href="#inicio"
           className="group flex flex-col font-mono text-xs uppercase tracking-widest transition-colors"
@@ -586,7 +593,7 @@ export default function Hero() {
       </div>
 
       {/* Esquina Superior Derecha: INFO */}
-      <div className="hero-corner absolute top-8 right-8 md:top-10 md:right-12 z-40">
+      <div className="hero-corner absolute top-[max(1.25rem,env(safe-area-inset-top))] right-3 sm:top-8 sm:right-8 md:top-10 md:right-12 z-40">
         <a
           href="#sobre-mi"
           className="group flex items-center gap-1.5 font-sans text-xs md:text-sm font-bold tracking-widest uppercase text-stone-800 hover:text-red-600 transition-colors duration-200 px-3 py-1.5 rounded-full hover:bg-black/5"
@@ -598,10 +605,10 @@ export default function Hero() {
       </div>
 
       {/* Esquina Inferior Izquierda: PROYECTOS */}
-      <div className="hero-corner absolute bottom-8 left-8 md:bottom-10 md:left-12 z-40">
+      <div className="hero-corner absolute bottom-[max(1.25rem,env(safe-area-inset-bottom))] left-2 sm:bottom-8 sm:left-8 md:bottom-10 md:left-12 z-40">
         <a
           href="#proyectos"
-          className="group flex items-center gap-1.5 font-sans text-xs md:text-sm font-bold tracking-widest uppercase text-stone-200 hover:text-red-400 transition-colors duration-200 px-3 py-1.5 rounded-full hover:bg-white/10"
+          className="group flex items-center gap-1.5 font-sans text-xs md:text-sm font-bold tracking-widest uppercase text-stone-200 hover:text-red-400 transition-colors duration-200 px-3 py-1.5 rounded-full hover:bg-white/10 max-sm:py-3 max-sm:tracking-wider max-sm:text-stone-100 max-sm:bg-black/30 max-sm:drop-shadow-[0_1px_2px_rgba(0,0,0,0.6)]"
         >
           <span className="text-stone-400 group-hover:text-red-400 font-mono text-[11px]">[ 02 ]</span>
           <span>PROYECTOS</span>
@@ -610,10 +617,10 @@ export default function Hero() {
       </div>
 
       {/* Esquina Inferior Derecha: CONTACTO */}
-      <div className="hero-corner absolute bottom-8 right-8 md:bottom-10 md:right-12 z-40">
+      <div className="hero-corner absolute bottom-[max(1.25rem,env(safe-area-inset-bottom))] right-2 sm:bottom-8 sm:right-8 md:bottom-10 md:right-12 z-40">
         <a
           href="#contacto"
-          className="group flex items-center gap-1.5 font-sans text-xs md:text-sm font-bold tracking-widest uppercase text-stone-200 hover:text-red-400 transition-colors duration-200 px-3 py-1.5 rounded-full hover:bg-white/10"
+          className="group flex items-center gap-1.5 font-sans text-xs md:text-sm font-bold tracking-widest uppercase text-stone-200 hover:text-red-400 transition-colors duration-200 px-3 py-1.5 rounded-full hover:bg-white/10 max-sm:py-3 max-sm:tracking-wider max-sm:text-stone-100 max-sm:bg-black/30 max-sm:drop-shadow-[0_1px_2px_rgba(0,0,0,0.6)]"
         >
           <span className="text-stone-400 group-hover:text-red-400 font-mono text-[11px]">[ 03 ]</span>
           <span>CONTACTO</span>

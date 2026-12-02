@@ -172,7 +172,7 @@ export default function Contact() {
       id="contacto"
       ref={sectionRef}
       aria-labelledby="contact-title"
-      className="relative bg-[#f8f9fb] text-stone-900 pt-14 md:pt-20 pb-8 md:pb-12 px-6 md:px-12 overflow-hidden"
+      className="relative bg-[#f8f9fb] text-stone-900 pt-14 md:pt-20 pb-[calc(6.5rem+env(safe-area-inset-bottom))] md:pb-12 px-6 md:px-12 overflow-hidden"
     >
 
 
