@@ -67,7 +67,7 @@ export default function Navbar() {
     // En teléfonos el recorrido es más corto: la página no se siente "lenta" al usar un link
     const isPhone = window.matchMedia('(max-width: 767.98px)').matches;
     scrollTo(targetScroll, {
-      duration: isPhone ? 0.75 : 1.15,
+      duration: isPhone ? 0.6 : 1.15,
     });
 
     // Activar destello focal visual al aterrizar en la sección de destino

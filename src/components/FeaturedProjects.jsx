@@ -38,13 +38,17 @@ export default function FeaturedProjects({ containerRef }) {
         }
       );
 
+      // En teléfonos se evitan los repintados de sección completa y el retraso del scrub
+      const isPhone = window.matchMedia('(max-width: 767.98px)').matches;
+
       // 2. Estado inicial de las tarjetas:
       // Card 0 visible y en reposo (yPercent: 0, scale: 1).
       // Card 1 y 2 preparadas completamente abajo fuera del viewport (yPercent: 150)
       cards.forEach((card, i) => {
+        // En mobile la tarjeta es baja (portada 16:9): esperan una pantalla más abajo para no asomarse
         gsap.set(card, {
-          yPercent: i === 0 ? 0 : 150,
-          y: 0,
+          yPercent: i === 0 || isPhone ? 0 : 150,
+          y: i === 0 || !isPhone ? 0 : window.innerHeight,
           scale: 1,
           opacity: 1,
           transformOrigin: '50% 0%',
@@ -72,9 +76,6 @@ export default function FeaturedProjects({ containerRef }) {
           }
         );
       }
-
-      // En teléfonos se evitan los repintados de sección completa y el retraso del scrub
-      const isPhone = window.matchMedia('(max-width: 767.98px)').matches;
 
       // 3. Suavizar esquinas superiores a 0px al clavarse (pin) en el tope de pantalla
       // scrub: true elimina cualquier retraso de inercia y start: 'top 20%' ofrece una transición progresiva y limpia
@@ -266,7 +267,7 @@ export default function FeaturedProjects({ containerRef }) {
       </header>
 
       {/* MAZO DE VENTANAS ESCULTURALES 3D SUPERPUESTAS */}
-      <div className="relative z-20 w-full max-w-5xl xl:max-w-6xl mx-auto flex-1 h-[56vh] sm:h-[60vh] md:h-[64vh] max-h-[580px] px-4 sm:px-6 flex items-center justify-center my-auto pt-2">
+      <div className="relative z-20 w-full max-w-5xl xl:max-w-6xl mx-auto flex-1 max-md:flex-none h-[56vh] max-md:h-[calc((100vw-2rem)*0.5625+3.0625rem)] sm:h-[60vh] md:h-[64vh] max-h-[580px] px-4 sm:px-6 flex items-center justify-center my-auto pt-2">
         <div className="projects-cards-stack relative w-full h-full">
           {projects.map((project, index) => {
             return (
@@ -310,7 +311,8 @@ export default function FeaturedProjects({ containerRef }) {
                 </div>
 
                 {/* 2. Cuerpo de la ventana: GPU composite directo sin repaint de filtros */}
-                <div className="relative flex-1 w-full h-full bg-stone-900 overflow-hidden">
+                {/* En mobile la captura (16:9) se muestra completa en lugar de recortarse a una tarjeta vertical */}
+                <div className="relative flex-1 w-full h-full bg-stone-900 overflow-hidden max-md:flex-none max-md:h-auto max-md:aspect-video">
                   <img
                     src={project.image}
                     alt={`Desarrollo web ${project.title} - ${project.category}`}

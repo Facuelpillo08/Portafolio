@@ -112,7 +112,7 @@ function PortfolioPage() {
         type="button"
         onClick={scrollToTop}
         aria-label="Volver al inicio"
-        className={`fixed bottom-20 right-4 md:bottom-8 md:right-8 z-40 p-3 rounded-full bg-stone-900/95 hover:bg-red-600 text-white border border-white/20 shadow-2xl overflow-hidden hover:scale-110 active:scale-95 transition-all duration-300 cursor-pointer ${
+        className={`max-md:hidden fixed bottom-20 right-4 md:bottom-8 md:right-8 z-40 p-3 rounded-full bg-stone-900/95 hover:bg-red-600 text-white border border-white/20 shadow-2xl overflow-hidden hover:scale-110 active:scale-95 transition-all duration-300 cursor-pointer ${
           showScrollTop ? 'opacity-100 translate-y-0 pointer-events-auto' : 'opacity-0 translate-y-4 pointer-events-none'
         }`}
       >
